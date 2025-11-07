@@ -1,0 +1,54 @@
+server:
+  port: 2050
+  servlet:
+    context-path: /api-webService
+
+spring:
+  datasource:
+    name: ${DB_NAME:jefandikoo}
+    host: ${DB_HOST:127.0.0.1}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:passer}
+
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://${spring.datasource.host}:5432/${spring.datasource.name}
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        jdbc:
+          time_zone: UTC
+        format_sql: true
+        hbm2ddl:
+          auto: none
+  application:
+    name: projet
+  springdoc:
+    api-docs:
+      enabled: true
+      path: /v3/api-docs
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 5MB
+
+  sql:
+    init:
+      mode: always
+
+# CORS configuration for Angular frontend
+cors:
+  allowed-origins: 
+    - http://localhost:4200
+    - http://localhost:8080
+    - https://your-production-domain.com
+
+# File upload configuration
+file:
+  upload-dir: uploads
